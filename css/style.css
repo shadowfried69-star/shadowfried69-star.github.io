@@ -1,0 +1,291 @@
+/* --- RESET Y ESTILOS GENERALES --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.contenedor-principal {
+    width: 100%;
+    max-width: 450px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    /* Quitamos overflow hidden para que el menú pueda salirse si es necesario, 
+       aunque lo manejaremos internamente */
+    position: relative; 
+}
+
+header {
+    background: #007bff;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 20px 20px 0 0; /* Ajuste visual */
+}
+
+header h1 { font-size: 24px; font-weight: 600; }
+header p { font-size: 14px; opacity: 0.9; margin-top: 5px; }
+
+.formulario-tarjeta { padding: 30px 25px; }
+.seccion-input { margin-bottom: 25px; }
+.seccion-input label { display: block; color: #555; font-weight: 600; margin-bottom: 10px; font-size: 14px; }
+
+.fila-medidas { display: flex; gap: 15px; }
+.grupo-input { flex: 1; position: relative; }
+
+input[type="number"],
+input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e1e1e1;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+    outline: none;
+    background: white; /* Importante para que no sea transparente */
+}
+
+input:focus { border-color: #007bff; }
+
+.etiqueta-input {
+    font-size: 11px;
+    color: #888;
+    position: absolute;
+    bottom: -20px;
+    left: 5px;
+}
+
+/* --- ESTILOS DEL MENÚ DESPLEGABLE CUSTOM (NUEVO) --- */
+.wrapper-buscador {
+    position: relative; /* Necesario para que la lista flote respecto a esto */
+}
+
+.icono-flecha {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    pointer-events: none; /* Click pasa a través */
+    font-size: 12px;
+}
+
+.lista-custom {
+    position: absolute;
+    top: 105%; /* Justo debajo del input */
+    left: 0;
+    width: 100%;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border: 1px solid #eee;
+    
+    max-height: 250px; /* Altura máxima con scroll */
+    overflow-y: auto;
+    z-index: 1000; /* Para que flote encima de todo */
+    
+    /* Animación inicial (oculto) */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    list-style: none;
+}
+
+/* Clase para mostrar el menú */
+.lista-custom.activo {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.lista-custom li {
+    padding: 15px;
+    border-bottom: 1px solid #f5f5f5;
+    cursor: pointer;
+    font-size: 15px;
+    color: #333;
+    transition: background 0.2s;
+}
+
+.lista-custom li:last-child { border-bottom: none; }
+
+.lista-custom li:hover {
+    background-color: #f0f7ff;
+    color: #007bff;
+}
+
+/* Scrollbar bonito para Chrome/Safari */
+.lista-custom::-webkit-scrollbar { width: 6px; }
+.lista-custom::-webkit-scrollbar-track { background: #f1f1f1; }
+.lista-custom::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+
+/* --- CAJA DE RESULTADO --- */
+.caja-resultado {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px dashed #ccc;
+}
+.caja-resultado.oculto { display: none; }
+.caja-resultado h2 {
+    color: #333;
+    font-size: 38px;
+    margin: 10px 0;
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -1px;
+}
+.detalle-area { color: #666; font-size: 14px; }
+
+/* --- BOTÓN GLITCH --- */
+:root { --glitch-cyan: #00ffff; --glitch-magenta: #ff00ff; --btn-bg: #09090b; }
+.glitch-btn {
+    width: 100%;
+    margin-top: 15px;
+    position: relative;
+    font-family: 'Share Tech Mono', monospace, sans-serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: white;
+    background: var(--btn-bg);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    overflow: visible;
+    outline: none;
+    user-select: none;
+    border-radius: 5px;
+}
+.glitch-btn:hover {
+    background: #1a1a1d;
+    border-color: white;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+.glitch-btn::before, .glitch-btn::after {
+    content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0.8; padding: 15px; background: var(--btn-bg); overflow: hidden;
+    clip-path: inset(0 0 0 0); display: none; border-radius: 5px; box-sizing: border-box;
+}
+.glitch-btn::before { left: -2px; text-shadow: 2px 0 var(--glitch-cyan); z-index: -1; }
+.glitch-btn::after { left: 2px; text-shadow: -2px 0 var(--glitch-magenta); z-index: -2; }
+.glitch-btn:hover::before { display: block; animation: glitch-anim-1 2.5s infinite linear alternate-reverse; }
+.glitch-btn:hover::after { display: block; animation: glitch-anim-2 2s infinite linear alternate-reverse; }
+.glitch-btn:active { transform: scale(0.98); }
+
+@keyframes glitch-anim-1 {
+    0% { clip-path: inset(20% 0 80% 0); } 20% { clip-path: inset(60% 0 10% 0); } 40% { clip-path: inset(40% 0 50% 0); }
+    60% { clip-path: inset(80% 0 5% 0); } 80% { clip-path: inset(10% 0 70% 0); } 100% { clip-path: inset(30% 0 20% 0); }
+}
+@keyframes glitch-anim-2 {
+    0% { clip-path: inset(10% 0 60% 0); } 20% { clip-path: inset(80% 0 5% 0); } 40% { clip-path: inset(30% 0 20% 0); }
+    60% { clip-path: inset(10% 0 80% 0); } 80% { clip-path: inset(50% 0 30% 0); } 100% { clip-path: inset(70% 0 10% 0); }
+}
+
+/* --- ESTILOS DEL MENÚ DESPLEGABLE (CORREGIDO) --- */
+.wrapper-buscador {
+    position: relative;
+    width: 100%;
+    z-index: 50; /* Nivel intermedio */
+}
+
+.lista-custom {
+    position: absolute;
+    top: 100%; /* Empieza justo al final del input */
+    left: 0;
+    right: 0; /* Esto fuerza a que tenga el mismo ancho */
+    width: 100%;
+    
+    background: white; /* FONDO BLANCO (Si te sale negro, es el viejo) */
+    border-radius: 0 0 15px 15px; /* Redondeado solo abajo */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    border: 1px solid #ddd;
+    border-top: none;
+    
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 100; /* Muy alto para tapar lo de abajo */
+    
+    /* Estado inicial: Oculto */
+    display: none; 
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Cuando se activa con JS */
+.lista-custom.activo {
+    display: block; /* Aparece */
+    animation: deslizarAbajo 0.2s ease-out;
+}
+
+@keyframes deslizarAbajo {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.lista-custom li {
+    padding: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 16px;
+    color: #333;
+    background: white;
+    cursor: pointer;
+}
+
+.lista-custom li:hover {
+    background-color: #007bff;
+    color: white;
+}
+
+/* --- NUEVOS EFECTOS PARA EL RESULTADO --- */
+
+/* Animación de temblor y colores separados (Glitch) */
+@keyframes glitch-skew {
+  0% { transform: skewX(0deg); text-shadow: none; }
+  15% { transform: skewX(2deg); text-shadow: 2px 0 #00ffff, -2px 0 #ff00ff; }
+  30% { transform: skewX(-2deg); text-shadow: -2px 0 #00ffff, 2px 0 #ff00ff; }
+  45% { transform: skewX(1deg); text-shadow: 2px 0 #00ffff, -2px 0 #ff00ff; }
+  60% { transform: skewX(-1deg); text-shadow: -2px 0 #00ffff, 2px 0 #ff00ff; }
+  75% { transform: skewX(0.5deg); text-shadow: none; }
+  100% { transform: skewX(0deg); text-shadow: none; }
+}
+
+/* Clase que aplicaremos con JS cuando salga el resultado */
+.precio-glitch-activo {
+    /* Ejecuta la animación de arriba durante 0.6 segundos */
+    animation: glitch-skew 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    /* Asegura que el texto sea visible mientras se escribe */
+    color: #333; 
+}
+
+/* Un pequeño cursor parpadeante al final mientras escribe */
+.cursor-blink {
+    display: inline-block;
+    margin-left: 2px;
+    animation: blink 0.8s infinite;
+    font-weight: 100;
+    color: #007bff;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}

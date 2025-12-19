@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cotizador de Vidrios - Multi Glass</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="contenedor-principal">
+        <header>
+            <h1>Cotizador de Vidrios</h1>
+            <p>Calculadora de medidas y precios</p>
+        </header>
+
+        <main class="formulario-tarjeta">
+            
+            <div class="seccion-input">
+                <label>Dimensiones (en centímetros)</label>
+                <div class="fila-medidas">
+                    <div class="grupo-input">
+                        <input type="number" id="alto" step="0.1" placeholder="Ej: 150">
+                        <span class="etiqueta-input">Alto (cm)</span>
+                    </div>
+                    <div class="grupo-input">
+                        <input type="number" id="ancho" step="0.1" placeholder="Ej: 80">
+                        <span class="etiqueta-input">Ancho (cm)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seccion-input">
+                <label>Tipo de Vidrio</label>
+                <div class="wrapper-buscador">
+                    <input type="text" id="buscador-vidrio" placeholder="Escribe o selecciona..." autocomplete="off">
+    
+                    <span class="icono-flecha">▼</span>
+                    <ul id="lista-opciones" class="lista-custom"></ul>
+                </div>
+            </div>
+
+            <div class="seccion-input">
+                <label>Cantidad de piezas</label>
+                <div class="grupo-input">
+                    <input type="number" id="cantidad" value="1" min="1" placeholder="Cantidad">
+                    <span class="etiqueta-input">Unidades</span>
+                </div>
+            </div>
+
+            <button id="btn-calcular" class="glitch-btn" data-text="CALCULAR PRECIO">
+                <span class="decor-line line-top"></span>
+                <span class="decor-line line-bottom"></span>
+                <span id="btnText">CALCULAR PRECIO</span>
+            </button>
+
+            <div id="resultado" class="caja-resultado oculto">
+                <p>Precio Total Estimado:</p>
+                <h2 id="precio-final">S/. 0.00</h2>
+                <p class="detalle-area">Área total: <span id="area-total">0</span> m²</p>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="js/js.js"></script> 
+    <script src="js/efectos.js"></script>
+</body>
+</html>
